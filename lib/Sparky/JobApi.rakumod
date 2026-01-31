@@ -43,7 +43,7 @@ class Sparky::JobApi {
     my $api;
 
     if tags()<SPARKY_WORKER> eq "localhost" {
-      $api = "{self!proto()}://127.0.0.1:{tags()<SPARKY_TCP_PORT>}";
+      $api = "{self!proto()}://{tags()<SPARKY_HOST>||'127.0.0.1'}:{tags()<SPARKY_TCP_PORT>}";
     } elsif tags()<SPARKY_WORKER> eq "docker" {
       $api = "{self!proto()}://host.docker.internal:{tags()<SPARKY_TCP_PORT>}";
     } else {
