@@ -73,7 +73,7 @@ class Sparky::JobApi {
     my %r = HTTP::Tiny.get: "{self!sparky-api}/report/raw/{$.project}/{$.job-id}";
 
     say ">>> get report: {self!sparky-api}/report/raw/{$.project}/{$.job-id} ...";
-
+    
     say ">>> get report: status={%r<status>}";
 
     return "" unless %r<status> == 200;
@@ -139,7 +139,11 @@ class Sparky::JobApi {
 
     my $sparky-api = self!sparky-api();
 
-    say ">>> send request: POST job to {$sparky-api}/queue | trigger: {$trigger.perl} | config: {%config.perl}...";
+    if %*ENV<SPARKY_JOB_API_DEBUG> {
+      say ">>> send request: POST job to {$sparky-api}/queue | trigger: {$trigger.perl} | config: {%config.raku}...";
+    } else {
+      say ">>> POST {$sparky-api}/queue";
+    }
 
     my %headers = content-type => 'application/json';
 
@@ -251,7 +255,11 @@ class Sparky::JobApi {
 
     my $sparky-api = self!sparky-api();
 
-    say ">>> send request: POST stash data to {$sparky-api}/stash ...";
+    if %*ENV<SPARKY_JOB_API_DEBUG> {
+      say ">>> send request: POST stash data to {$sparky-api}/stash ...";
+    } else {
+      say ">>> POST {$sparky-api}/stash";
+    }
 
     my %headers = content-type => 'application/json';
 
@@ -281,7 +289,11 @@ class Sparky::JobApi {
 
     my $sparky-api = self!sparky-api();
 
-    say ">>> send request: GET stash data from {$sparky-api}/stash/{$.project}/{$.job-id} ...";
+    if %*ENV<SPARKY_JOB_API_DEBUG> {
+      say ">>> send request: GET stash data from {$sparky-api}/stash/{$.project}/{$.job-id} ...";
+    } else {
+      say ">>> GET {$sparky-api}/stash/{$.project}/{$.job-id}";
+    }
 
     my %headers = content-type => 'application/json';
 
@@ -312,8 +324,12 @@ class Sparky::JobApi {
 
     my $sparky-api = self!sparky-api();
 
-    say ">>> send request: PUT job file to {$sparky-api}/file/project/{$.project}/job/{$.job-id}/filename/{$filename}"; 
-    say ">>> file path: {$path}";
+    if %*ENV<SPARKY_JOB_API_DEBUG> {
+      say ">>> send request: PUT job file to {$sparky-api}/file/project/{$.project}/job/{$.job-id}/filename/{$filename}"; 
+      say ">>> file path: {$path}";
+    } else {
+      say ">> PUT {$sparky-api}/file/project/{$.project}/job/{$.job-id}/filename/{$filename}"
+    }
 
     my %headers = %(
       Content-Type => "application/octet-stream"
@@ -344,7 +360,11 @@ class Sparky::JobApi {
 
     my $sparky-api = self!sparky-api();
 
-    say ">>> send request: GET job file from {$sparky-api}/file/{$.project}/{$.job-id}/{$filename} ...";
+    if %*ENV<SPARKY_JOB_API_DEBUG> {
+      say ">>> send request: GET job file from {$sparky-api}/file/{$.project}/{$.job-id}/{$filename} ...";
+    } else {
+      say ">>> GET {$sparky-api}/file/{$.project}/{$.job-id}/{$filename}"
+    }
 
     my %headers = %(
       Content-Type => "application/octet-stream"
