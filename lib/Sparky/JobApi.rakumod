@@ -72,9 +72,15 @@ class Sparky::JobApi {
 
     my %r = HTTP::Tiny.get: "{self!sparky-api}/report/raw/{$.project}/{$.job-id}";
 
-    say ">>> get report: {self!sparky-api}/report/raw/{$.project}/{$.job-id} ...";
+    if %*ENV<SPARKY_JOB> {
+
+      say ">>> get report: {self!sparky-api}/report/raw/{$.project}/{$.job-id} ...";
     
-    say ">>> get report: status={%r<status>}";
+      say ">>> get report: status={%r<status>}";
+
+    } else {
+      say ">>> GET job report, status={%r<status>}"
+    }
 
     return "" unless %r<status> == 200;
 

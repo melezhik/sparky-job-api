@@ -2,6 +2,10 @@ Revision history for Sparky-Job-Api
 
 {{$NEXT}}
 
+    Use SPARKY_JOB_API_DEBUG
+    to show/hide debug
+    messages
+
 0.0.11 2025-11-08T14:00:00Z
 
     Allow 502 error
