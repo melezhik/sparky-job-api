@@ -4,7 +4,7 @@ use JSON::Fast;
 
 use Sparrow6::DSL;
 
-unit module Sparky::JobApi:ver<0.0.11>;
+unit module Sparky::JobApi:ver<0.0.12>;
 
 class Sparky::JobApi {
 

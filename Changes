@@ -2,6 +2,8 @@ Revision history for Sparky-Job-Api
 
 {{$NEXT}}
 
+0.0.12 2026-02-25T16:50:00Z
+
     Use SPARKY_JOB_API_DEBUG
     to show/hide debug
     messages
