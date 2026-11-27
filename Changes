@@ -2,6 +2,14 @@ Revision history for Sparky-Job-Api
 
 {{$NEXT}}
 
+0.0.43 2026-11-27T08:07:06Z
+
+  fix issues under rakupp
+  remove module, only
+  class is left
+  hopefully will work under
+  vanilla raku
+
 0.0.13 2026-08-20T07:54:00Z
 
   use SPARKY_HOST to 

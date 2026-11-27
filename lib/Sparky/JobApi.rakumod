@@ -4,9 +4,9 @@ use JSON::Fast;
 
 use Sparrow6::DSL;
 
-unit module Sparky::JobApi:ver<0.0.13>;
+#unit module Sparky::JobApi:ver<0.0.13>;
 
-class Sparky::JobApi {
+class Sparky::JobApi:ver<0.0.14> {
 
   has Str  $.api;
   has Str  $.project;
@@ -466,3 +466,4 @@ role Sparky::JobApi::Role {
   }
 
 }
+
