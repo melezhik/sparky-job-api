@@ -2,6 +2,11 @@ Revision history for Sparky-Job-Api
 
 {{$NEXT}}
 
+0.0.15 2026-12-21T14:07:00Z
+
+  cleanup code
+  fix changelog 
+
 0.0.14 2026-11-27T08:07:06Z
 
   fix issues under rakupp
